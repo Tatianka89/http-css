@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карьерная лестница CodeCP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f3460 0%, #1a5f7a 25%, #2a9d8f 50%, #e9c46a 75%, #f4a261 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .career-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 1200px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .career-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcf7f, #4d96ff);
+            z-index: 10;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .career-ladder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 35px;
+            position: relative;
+        }
+
+        .career-ladder::before {
+            content: '';
+            position: absolute;
+            right: 20px;
+            top: 0;
+            bottom: 0;
+            width: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            z-index: 1;
+        }
+
+        .level-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            width: 90%;
+            max-width: 800px;
+            border: 2px solid transparent;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            z-index: 2;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+
+        .level-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .level-card.active {
+            border-color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .level-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .level-title {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .level-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .level-card:hover .level-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .level-number {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .level-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .requirements, .responsibilities {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid;
+            transition: all 0.3s ease;
+        }
+
+        .requirements:hover, .responsibilities:hover {
+            transform: translateX(5px);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .requirements {
+            border-left-color: #4d96ff;
+        }
+
+        .responsibilities {
+            border-left-color: #ffd93d;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            font-size: 18px;
+        }
+
+        .requirements .section-title {
+            color: #4d96ff;
+        }
+
+        .responsibilities .section-title {
+            color: #ffd93d;
+        }
+
+        .requirement-list, .responsibility-list {
+            list-style: none;
+        }
+
+        .requirement-list li, .responsibility-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .requirement-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4d96ff;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .responsibility-list li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: #ffd93d;
+            font-weight: bold;
+        }
+
+        .level-stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .stat:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .stat i {
+            color: #ffd93d;
+        }
+
+        /* Rainbow Progress Bar */
+        .progress-container {
+            position: absolute;
+            right: 20px;
+            top: 0;
+            bottom: 0;
+            width: 12px;
+            z-index: 3;
+        }
+
+        .progress-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            border-radius: 6px;
+            transition: height 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            background: linear-gradient(to top, 
+                #ff6b6b 0%, 
+                #ffa726 20%, 
+                #ffd93d 40%, 
+                #6bcf7f 60%, 
+                #4d96ff 80%, 
+                #9d4edd 100%);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .progress-indicator {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 5px;
+            width: 0;
+            transition: width 1.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                #ff6b6b, #ffa726, #ffd93d, #6bcf7f, #4d96ff, #9d4edd);
+            animation: shimmer 2s infinite linear;
+            background-size: 200% 100%;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.9);
+            min-width: 120px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .current-user {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, rgba(77, 150, 255, 0.9), rgba(157, 78, 221, 0.9));
+            color: white;
+            padding: 20px 30px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .user-level {
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .user-progress {
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .user-avatar {
+            font-size: 36px;
+            filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+        }
+
+        .level-connector {
+            position: absolute;
+            right: 26px;
+            width: 4px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.3);
+            z-index: 2;
+        }
+
+        .level-connector.top {
+            top: -20px;
+        }
+
+        .level-connector.bottom {
+            bottom: -20px;
+        }
+
+        @media (max-width: 900px) {
+            .level-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .career-container {
+                padding: 25px;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .career-ladder::before {
+                right: 10px;
+            }
+            
+            .progress-container {
+                right: 10px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .level-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .level-stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .current-user {
+                left: 20px;
+                right: 20px;
+                bottom: 20px;
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .user-info {
+                order: 2;
+            }
+            
+            .user-avatar {
+                order: 1;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .header p {
+                font-size: 16px;
+            }
+        }
+
+        /* Random color generator for progress bars */
+        .rainbow-progress {
+            background: linear-gradient(90deg, 
+                var(--color1, #ff6b6b), 
+                var(--color2, #ffa726), 
+                var(--color3, #ffd93d), 
+                var(--color4, #6bcf7f), 
+                var(--color5, #4d96ff), 
+                var(--color6, #9d4edd));
+            animation: shimmer 3s infinite linear;
+            background-size: 200% 100%;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="career-container">
+        <div class="header">
+            <h1>КАРЬЕРНАЯ ЛЕСТНИЦА НА CodeCP</h1>
+            <p>Пошаговый путь развития от студента до эксперта платформы с четкими критериями перехода между уровнями</p>
+        </div>
+        
+        <div class="career-ladder">
+            <!-- Rainbow progress bar container -->
+            <div class="progress-container">
+                <div class="progress-fill" id="rainbow-progress"></div>
+            </div>
+            
+            <!-- Уровень 1: СТУДЕНТ -->
+            <div class="level-card" id="student">
+                <div class="level-header">
+                    <div class="level-title">
+                        <div class="level-icon" style="background: linear-gradient(135deg, #9C27B0, #673AB7);">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <span>СТУДЕНТ (без опыта)</span>
+                    </div>
+                    <div class="level-number">Уровень 1</div>
+                </div>
+                
+                <div class="level-content">
+                    <div class="requirements">
+                        <div class="section-title">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Входные требования
+                        </div>
+                        <ul class="requirement-list">
+                            <li>Базовые знания программирования</li>
+                            <li>Готовность к обучению</li>
+                            <li>Наличие аккаунта на платформе</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="responsibilities">
+                        <div class="section-title">
+                            <i class="fas fa-tasks"></i>
+                            Что делать на этом уровне
+                        </div>
+                        <ul class="responsibility-list">
+                            <li>Изучение материалов платформы</li>
+                            <li>Выполнение учебных заданий</li>
+                            <li>Поиск команды для стажировки</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="progress-indicator">
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill rainbow-progress" style="width: 100%"></div>
+                    </div>
+                    <div class="progress-text">Начальный уровень</div>
+                </div>
+                
+                <div class="level-connector bottom"></div>
+            </div>
+            
+            <!-- Уровень 2: МЛАДШИЙ СПЕЦИАЛИСТ -->
+            <div class="level-card active" id="junior">
+                <div class="level-header">
+                    <div class="level-title">
+                        <div class="level-icon" style="background: linear-gradient(135deg, #2196F3, #03A9F4);">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <span>МЛАДШИЙ СПЕЦИАЛИСТ (Junior)</span>
+                    </div>
+                    <div class="level-number">Уровень 2</div>
+                </div>
+                
+                <div class="level-content">
+                    <div class="requirements">
+                        <div class="section-title">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Требования для перехода
+                        </div>
+                        <ul class="requirement-list">
+                            <li>1-2 проекта стажировки в команде</li>
+                            <li>Положительные отзывы от наставника</li>
+                            <li>Освоение базовых инструментов</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="responsibilities">
+                        <div class="section-title">
+                            <i class="fas fa-tasks"></i>
+                            Обязанности
+                        </div>
+                        <ul class="responsibility-list">
+                            <li>Выполнение простых задач в проектах</li>
+                            <li>Работа под руководством Middle/Senior</li>
+                            <li>Изучение лучших практик</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="level-stats">
+                    <div class="stat">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>5+ успешных проектов для перехода</span>
+                    </div>
+                </div>
+                
+                <div class="progress-indicator">
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill rainbow-progress" style="width: 40%"></div>
+                    </div>
+                    <div class="progress-text">Прогресс: 40%</div>
+                </div>
+                
+                <div class="level-connector top"></div>
+                <div class="level-connector bottom"></div>
+            </div>
+            
+            <!-- Уровень 3: СРЕДНИЙ СПЕЦИАЛИСТ -->
+            <div class="level-card" id="middle">
+                <div class="level-header">
+                    <div class="level-title">
+                        <div class="level-icon" style="background: linear-gradient(135deg, #4CAF50, #8BC34A);">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <span>СРЕДНИЙ СПЕЦИАЛИСТ (Middle)</span>
+                    </div>
+                    <div class="level-number">Уровень 3</div>
+                </div>
+                
+                <div class="level-content">
+                    <div class="requirements">
+                        <div class="section-title">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Требования для перехода
+                        </div>
+                        <ul class="requirement-list">
+                            <li>5+ успешных проектов как Junior</li>
+                            <li>Стабильное качество работы</li>
+                            <li>Умение работать самостоятельно</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="responsibilities">
+                        <div class="section-title">
+                            <i class="fas fa-tasks"></i>
+                            Обязанности
+                        </div>
+                        <ul class="responsibility-list">
+                            <li>Самостоятельное выполнение сложных задач</li>
+                            <li>Обучение младших специалистов</li>
+                            <li>Участие в планировании проектов</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="level-stats">
+                    <div class="stat">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>10+ проектов для перехода</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-users"></i>
+                        <span>Обучение младших</span>
+                    </div>
+                </div>
+                
+                <div class="progress-indicator">
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill rainbow-progress" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text">Не достигнут</div>
+                </div>
+                
+                <div class="level-connector top"></div>
+                <div class="level-connector bottom"></div>
+            </div>
+            
+            <!-- Уровень 4: СТАРШИЙ СПЕЦИАЛИСТ -->
+            <div class="level-card" id="senior">
+                <div class="level-header">
+                    <div class="level-title">
+                        <div class="level-icon" style="background: linear-gradient(135deg, #FF9800, #FF5722);">
+                            <i class="fas fa-chess-queen"></i>
+                        </div>
+                        <span>СТАРШИЙ СПЕЦИАЛИСТ (Senior)</span>
+                    </div>
+                    <div class="level-number">Уровень 4</div>
+                </div>
+                
+                <div class="level-content">
+                    <div class="requirements">
+                        <div class="section-title">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Требования для перехода
+                        </div>
+                        <ul class="requirement-list">
+                            <li>10+ проектов как Middle</li>
+                            <li>Экспертиза в нескольких технологиях</li>
+                            <li>Успешный опыт обучения других</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="responsibilities">
+                        <div class="section-title">
+                            <i class="fas fa-tasks"></i>
+                            Обязанности
+                        </div>
+                        <ul class="responsibility-list">
+                            <li>Архитектура сложных систем</li>
+                            <li>Техническое руководство проектами</li>
+                            <li>Принятие ключевых решений</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="level-stats">
+                    <div class="stat">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>15+ проектов для перехода</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-drafting-compass"></i>
+                        <span>Архитектура систем</span>
+                    </div>
+                </div>
+                
+                <div class="progress-indicator">
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill rainbow-progress" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text">Не достигнут</div>
+                </div>
+                
+                <div class="level-connector top"></div>
+                <div class="level-connector bottom"></div>
+            </div>
+            
+            <!-- Уровень 5: НАСТАВНИК -->
+            <div class="level-card" id="mentor">
+                <div class="level-header">
+                    <div class="level-title">
+                        <div class="level-icon" style="background: linear-gradient(135deg, #9C27B0, #E91E63);">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <span>НАСТАВНИК (Mentor)</span>
+                    </div>
+                    <div class="level-number">Уровень 5</div>
+                </div>
+                
+                <div class="level-content">
+                    <div class="requirements">
+                        <div class="section-title">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Требования для перехода
+                        </div>
+                        <ul class="requirement-list">
+                            <li>15+ проектов как Senior</li>
+                            <li>Доказанный успех в обучении</li>
+                            <li>Лидерские качества</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="responsibilities">
+                        <div class="section-title">
+                            <i class="fas fa-tasks"></i>
+                            Обязанности
+                        </div>
+                        <ul class="responsibility-list">
+                            <li>Руководство командами разработчиков</li>
+                            <li>Развитие кадрового резерва</li>
+                            <li>Методологическое сопровождение</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="level-stats">
+                    <div class="stat">
+                        <i class="fas fa-users-cog"></i>
+                        <span>Руководство командами</span>
+                    </div>
+                </div>
+                
+                <div class="progress-indicator">
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill rainbow-progress" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text">Не достигнут</div>
+                </div>
+                
+                <div class="level-connector top"></div>
+                <div class="level-connector bottom"></div>
+            </div>
+            
+            <!-- Уровень 6: ВЕДУЩИЙ НАСТАВНИК -->
+            <div class="level-card" id="lead-mentor">
+                <div class="level-header">
+                    <div class="level-title">
+                        <div class="level-icon" style="background: linear-gradient(135deg, #3F51B5, #2196F3);">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <span>ВЕДУЩИЙ НАСТАВНИК (Lead Mentor)</span>
+                    </div>
+                    <div class="level-number">Уровень 6</div>
+                </div>
+                
+                <div class="level-content">
+                    <div class="requirements">
+                        <div class="section-title">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Требования для перехода
+                        </div>
+                        <ul class="requirement-list">
+                            <li>Успешный опыт наставничества</li>
+                            <li>Управление несколькими командами</li>
+                            <li>Стратегическое мышление</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="responsibilities">
+                        <div class="section-title">
+                            <i class="fas fa-tasks"></i>
+                            Обязанности
+                        </div>
+                        <ul class="responsibility-list">
+                            <li>Курирование нескольких проектов</li>
+                            <li>Развитие наставнической системы</li>
+                            <li>Стратегическое планирование</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="level-stats">
+                    <div class="stat">
+                        <i class="fas fa-sitemap"></i>
+                        <span>Курирование нескольких проектов</span>
+                    </div>
+                </div>
+                
+                <div class="progress-indicator">
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill rainbow-progress" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text">Не достигнут</div>
+                </div>
+                
+                <div class="level-connector top"></div>
+                <div class="level-connector bottom"></div>
+            </div>
+            
+            <!-- Уровень 7: ЭКСПЕРТ ПЛАТФОРМЫ -->
+            <div class="level-card" id="expert">
+                <div class="level-header">
+                    <div class="level-title">
+                        <div class="level-icon" style="background: linear-gradient(135deg, #FFD700, #FFA500);">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <span>ЭКСПЕРТ ПЛАТФОРМЫ (Expert)</span>
+                    </div>
+                    <div class="level-number">Уровень 7</div>
+                </div>
+                
+                <div class="level-content">
+                    <div class="requirements">
+                        <div class="section-title">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Требования для перехода
+                        </div>
+                        <ul class="requirement-list">
+                            <li>Выдающиеся достижения на платформе</li>
+                            <li>Признание сообщества</li>
+                            <li>Глубокий экспертный опыт</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="responsibilities">
+                        <div class="section-title">
+                            <i class="fas fa-tasks"></i>
+                            Обязанности
+                        </div>
+                        <ul class="responsibility-list">
+                            <li>Технический консалтинг</li>
+                            <li>Арбитраж сложных ситуаций</li>
+                            <li>Развитие платформы</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="level-stats">
+                    <div class="stat">
+                        <i class="fas fa-balance-scale"></i>
+                        <span>Технический консалтинг, арбитраж</span>
+                    </div>
+                </div>
+                
+                <div class="progress-indicator">
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill rainbow-progress" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text">Вершина карьеры</div>
+                </div>
+                
+                <div class="level-connector top"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="current-user">
+        <div class="user-info">
+            <div class="user-level">Текущий уровень: Junior</div>
+            <div class="user-progress">Прогресс: 2/5 проектов (40%)</div>
+        </div>
+        <div class="user-avatar">
+            <i class="fas fa-user-astronaut"></i>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const levelCards = document.querySelectorAll('.level-card');
+            const currentUser = document.querySelector('.current-user');
+            const rainbowProgress = document.getElementById('rainbow-progress');
+            const progressBars = document.querySelectorAll('.progress-bar-fill');
+            
+            // Устанавливаем текущий уровень пользователя
+            let currentLevel = 'junior';
+            
+            // Функция для генерации случайного цвета
+            function getRandomColor() {
+                const colors = [
+                    '#ff6b6b', '#ffa726', '#ffd93d', '#6bcf7f', '#4d96ff', '#9d4edd',
+                    '#ff4081', '#00bcd4', '#8bc34a', '#ff9800', '#3f51b5', '#e91e63'
+                ];
+                return colors[Math.floor(Math.random() * colors.length)];
+            }
+            
+            // Функция для обновления радужного прогресс-бара
+            function updateRainbowProgress() {
+                const totalHeight = document.querySelector('.career-ladder').scrollHeight;
+                const progressHeight = (totalHeight * 0.4); // 40% прогресса
+                rainbowProgress.style.height = `${progressHeight}px`;
+                
+                // Обновляем цвета радужного прогресс-бара
+                const color1 = getRandomColor();
+                const color2 = getRandomColor();
+                const color3 = getRandomColor();
+                const color4 = getRandomColor();
+                const color5 = getRandomColor();
+                const color6 = getRandomColor();
+                
+                rainbowProgress.style.background = `linear-gradient(to top, 
+                    ${color1} 0%, 
+                    ${color2} 20%, 
+                    ${color3} 40%, 
+                    ${color4} 60%, 
+                    ${color5} 80%, 
+                    ${color6} 100%)`;
+            }
+            
+            // Функция для обновления цветов прогресс-баров
+            function updateProgressBarColors() {
+                progressBars.forEach(bar => {
+                    const color1 = getRandomColor();
+                    const color2 = getRandomColor();
+                    const color3 = getRandomColor();
+                    const color4 = getRandomColor();
+                    const color5 = getRandomColor();
+                    const color6 = getRandomColor();
+                    
+                    bar.style.setProperty('--color1', color1);
+                    bar.style.setProperty('--color2', color2);
+                    bar.style.setProperty('--color3', color3);
+                    bar.style.setProperty('--color4', color4);
+                    bar.style.setProperty('--color5', color5);
+                    bar.style.setProperty('--color6', color6);
+                });
+            }
+            
+            // Обработка кликов по уровням
+            levelCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Убираем активный класс у всех карточек
+                    levelCards.forEach(c => c.classList.remove('active'));
+                    
+                    // Добавляем активный класс текущей карточке
+                    this.classList.add('active');
+                    
+                    // Обновляем информацию о пользователе
+                    const levelId = this.id;
+                    
+                    if (levelId === 'student') {
+                        currentUser.querySelector('.user-level').textContent = 'Текущий уровень: Студент';
+                        currentUser.querySelector('.user-progress').textContent = 'Начальный уровень';
+                    } else if (levelId === 'junior') {
